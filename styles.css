@@ -1,0 +1,1788 @@
+/* ========================================
+   DOCUMENTAÇÃO DO CSS
+   
+   Este arquivo contém todos os estilos para o site do Dr. Danilo Short.
+   
+   ESTRUTURA:
+   1. Reset e Configurações Globais
+   2. Barra de Progresso
+   3. Header/Cabeçalho
+   4. Seção Hero
+   5. Seção Sobre
+   6. Títulos de Seção
+   7. Campo de Busca
+   8. Carrossel (Configurações Principais)
+   9. Seção Serviços
+   10. Seção Depoimentos
+   11. Seção Contato
+   12. Modal
+   13. Rodapé
+   14. Elementos Flutuantes
+   15. Toast Notifications
+   16. Animações
+   17. Responsividade
+   
+   BREAKPOINTS:
+   - Mobile: até 768px
+   - Tablet: 769px - 1024px
+   - Desktop: 1025px+
+   
+   CORES PRINCIPAIS:
+   - Roxo: #a855f7, #9333ea
+   - Cinza escuro: #111827, #1f2937
+   - Branco: #ffffff
+   - Cinza claro: #e5e7eb, #d1d5db
+   
+======================================== */
+
+/* ========================================
+   1. RESET E CONFIGURAÇÕES GLOBAIS
+   - Remove estilos padrão do navegador
+   - Define configurações base para todo o site
+======================================== */
+
+*,
+*::before,
+*::after {
+  /* Box-sizing border-box para facilitar cálculos de layout */
+  box-sizing: border-box;
+}
+
+body {
+  /* Remove margem padrão */
+  margin: 0;
+
+  /* Fonte principal - Inter para melhor legibilidade */
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Gradiente de fundo - do cinza escuro para preto */
+  background: linear-gradient(to bottom, #111827, #000);
+
+  /* Cor do texto padrão */
+  color: white;
+
+  /* Scroll suave para navegação */
+  scroll-behavior: smooth;
+
+  /* Altura da linha para melhor legibilidade */
+  line-height: 1.6;
+
+  /* Previne scroll horizontal */
+  overflow-x: hidden;
+}
+
+/* Container padrão para centralizar conteúdo */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ========================================
+   2. BARRA DE PROGRESSO
+   - Indica o progresso da rolagem da página
+   - Posicionada no topo, fixa
+======================================== */
+
+.progress-bar {
+  /* Posicionamento fixo no topo */
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  /* Largura inicial 0%, será alterada via JavaScript */
+  width: 0%;
+  height: 3px;
+
+  /* Gradiente roxo */
+  background: linear-gradient(to right, #a855f7, #9333ea);
+
+  /* Z-index alto para ficar acima de outros elementos */
+  z-index: 1001;
+
+  /* Transição suave para mudanças de largura */
+  transition: width 0.1s ease;
+}
+
+/* ========================================
+   3. HEADER / CABEÇALHO
+   - Navegação principal do site
+   - Sticky para permanecer visível
+   - Menu responsivo
+======================================== */
+
+.header {
+  /* Posicionamento sticky para acompanhar o scroll */
+  position: sticky;
+  top: 0;
+
+  /* Fundo semi-transparente com blur */
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+
+  /* Z-index para ficar acima do conteúdo */
+  z-index: 999;
+
+  /* Borda inferior sutil */
+  border-bottom: 1px solid rgba(168, 85, 247, 0.1);
+}
+
+.header-content {
+  /* Container do conteúdo do header */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+
+  /* Flexbox para layout horizontal */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo e identidade visual */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-btn {
+  /* Remove estilos padrão de botão */
+  background: none;
+  border: none;
+
+  /* Estilização do texto */
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 700;
+
+  /* Cursor pointer para indicar interatividade */
+  cursor: pointer;
+
+  /* Transição suave para hover */
+  transition: color 0.3s ease;
+}
+
+.logo-btn:hover {
+  color: #a855f7;
+}
+
+/* Bandeira de Portugal no logo */
+.flag {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(168, 85, 247, 0.3);
+}
+
+/* Navegação Desktop */
+.nav-desktop {
+  /* Flexbox para layout horizontal */
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-link {
+  /* Remove estilos padrão de botão */
+  background: none;
+  border: none;
+
+  /* Estilização do texto */
+  color: white;
+  font-weight: 500;
+  font-size: 1rem;
+
+  /* Cursor e transições */
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  /* Posicionamento para pseudo-elemento */
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+/* Linha animada sob os links */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: #a855f7;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: #a855f7;
+}
+
+/* Botão do menu mobile */
+.menu-toggle {
+  /* Oculto por padrão (visível apenas em mobile) */
+  display: none;
+
+  /* Remove estilos padrão */
+  background: none;
+  border: none;
+
+  /* Estilização */
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+
+  /* Animação de hover */
+  transition: transform 0.3s ease;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.1);
+  color: #a855f7;
+}
+
+/* Menu Mobile */
+.nav-mobile {
+  /* Oculto por padrão */
+  display: none;
+  flex-direction: column;
+
+  /* Estilização do container */
+  background-color: rgba(0, 0, 0, 0.95);
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.nav-mobile-link {
+  /* Remove estilos padrão */
+  background: none;
+  border: none;
+
+  /* Estilização */
+  color: white;
+  padding: 1rem 0;
+  text-align: left;
+  border-bottom: 1px solid #333;
+
+  /* Transições */
+  transition: all 0.3s ease;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav-mobile-link:hover {
+  color: #a855f7;
+  padding-left: 1rem;
+  border-bottom-color: #a855f7;
+}
+
+.nav-mobile-link:last-child {
+  border-bottom: none;
+}
+
+/* ========================================
+   4. SEÇÃO HERO
+   - Primeira impressão do visitante
+   - Call-to-action principal
+======================================== */
+
+.hero {
+  /* Espaçamento generoso */
+  padding: 6rem 1.5rem;
+  text-align: center;
+
+  /* Gradiente radial sutil */
+  background: radial-gradient(ellipse at center, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+}
+
+.hero-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-image-container {
+  margin-bottom: 2rem;
+}
+
+/* Bandeira principal do hero */
+.hero-flag {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid rgba(168, 85, 247, 0.3);
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.2);
+  transition: transform 0.3s ease;
+  object-fit: cover;
+}
+
+.hero-flag:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.4);
+}
+
+/* Título principal */
+.hero-title {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Subtítulo */
+.hero-subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  color: #e5e7eb;
+}
+
+/* Botão Call-to-Action principal */
+.cta-button {
+  /* Layout */
+  display: inline-block;
+  padding: 1rem 2rem;
+
+  /* Estilização */
+  background: linear-gradient(135deg, #a855f7, #9333ea);
+  color: white;
+  border-radius: 9999px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border: none;
+  cursor: pointer;
+
+  /* Posicionamento para pseudo-elemento */
+  position: relative;
+  overflow: hidden;
+
+  /* Sombra e transições */
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+  transition: all 0.3s ease;
+}
+
+/* Efeito de brilho no hover */
+.cta-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.cta-button:hover::before {
+  left: 100%;
+}
+
+.cta-button:hover {
+  background: linear-gradient(135deg, #9333ea, #7c3aed);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
+}
+
+/* ========================================
+   5. SEÇÃO SOBRE
+   - Apresentação do profissional
+   - Layout flexível responsivo
+======================================== */
+
+.sobre {
+  padding: 4rem 0;
+  background: rgba(17, 24, 39, 0.3);
+}
+
+.sobre-content {
+  /* Flexbox para layout responsivo */
+  display: flex;
+  flex-direction: row;
+  gap: 3rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.sobre-image {
+  flex: 0 0 auto;
+}
+
+/* Imagem do profissional */
+.sobre-img {
+  max-width: 600px;
+  width: 100%;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease;
+  border: 3px solid rgba(168, 85, 247, 0.2);
+}
+
+.sobre-img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 15px 40px rgba(168, 85, 247, 0.2);
+}
+
+.sobre-text {
+  flex: 1;
+  max-width: 600px;
+}
+
+/* Título da seção sobre */
+.sobre-titulo {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  color: #a855f7;
+  font-weight: 700;
+}
+
+/* Parágrafos da seção sobre */
+.sobre-paragrafo {
+  font-size: 1.1rem;
+  color: #e5e7eb;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+/* ========================================
+   6. TÍTULOS DE SEÇÃO
+   - Estilo consistente para todos os títulos principais
+======================================== */
+
+.titulo-section {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: #a855f7;
+  font-weight: 700;
+  position: relative;
+}
+
+/* Linha decorativa sob o título */
+.titulo-section::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(to right, #a855f7, #9333ea);
+  border-radius: 2px;
+}
+
+/* ========================================
+   7. CAMPO DE BUSCA
+   - Busca de serviços (visível apenas no desktop)
+======================================== */
+
+.search-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.search-input {
+  /* Dimensões */
+  width: 100%;
+  max-width: 400px;
+  padding: 0.75rem 1rem;
+
+  /* Estilização */
+  background: rgba(17, 24, 39, 0.6);
+  border: 2px solid rgba(168, 85, 247, 0.2);
+  border-radius: 1rem;
+  color: white;
+  font-size: 1rem;
+
+  /* Efeitos */
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+  transform: scale(1.02);
+  background: rgba(17, 24, 39, 0.8);
+}
+
+.search-input::placeholder {
+  color: #9ca3af;
+}
+
+/* ========================================
+   8. CARROSSEL - CONFIGURAÇÕES PRINCIPAIS
+   - Sistema de carrossel para mobile
+   - Controles e indicadores
+======================================== */
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+/* Botões de navegação do carrossel */
+.carousel-btn {
+  /* Posicionamento */
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  /* Estilização - TRANSPARÊNCIA AUMENTADA */
+  background: rgba(168, 85, 247, 0.4); /* Mudou de 0.9 para 0.4 */
+  color: white;
+  border: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  cursor: pointer;
+
+  /* Z-index e efeitos */
+  z-index: 10;
+  transition: all 0.3s ease;
+  display: none; /* Oculto por padrão, visível apenas em mobile */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Sombra mais sutil */
+}
+
+.carousel-btn:hover {
+  background: rgba(168, 85, 247, 0.7); /* Hover menos intenso */
+  transform: translateY(-50%) scale(1.05); /* Scale menor */
+}
+
+/* Posicionamento dos botões */
+.carousel-btn-prev {
+  left: -5px;
+}
+
+.carousel-btn-next {
+  right: -5px;
+}
+
+/* Indicadores do carrossel */
+.carousel-indicators {
+  /* Oculto por padrão, visível apenas em mobile */
+  display: none;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.carousel-indicator {
+  /* Estilização dos pontos indicadores */
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(168, 85, 247, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-indicator.active {
+  background: #a855f7;
+  transform: scale(1.3);
+}
+
+.carousel-indicator:hover {
+  background: rgba(168, 85, 247, 0.7);
+  transform: scale(1.1);
+}
+
+/* ========================================
+   9. SEÇÃO SERVIÇOS
+   - Grid de serviços no desktop
+   - Carrossel no mobile
+   - Cards interativos
+======================================== */
+
+.servicos {
+  padding: 4rem 0;
+}
+
+/* Grid de serviços */
+.servicos-grid {
+  /* Grid responsivo */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+
+  /* Transição para animações do carrossel */
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Card individual de serviço */
+.servico-card {
+  /* Layout */
+  padding: 2rem;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  /* Estilização */
+  background: linear-gradient(135deg, #6b21a8, #111827);
+  border-radius: 1rem;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+
+  /* Interatividade */
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+
+  /* Transições */
+  transition: all 0.3s ease;
+}
+
+/* Efeito de brilho no hover */
+.servico-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.servico-card:hover::before {
+  left: 100%;
+}
+
+.servico-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(168, 85, 247, 0.3);
+  border-color: rgba(168, 85, 247, 0.5);
+}
+
+/* Título do serviço */
+.servico-titulo {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Descrição do serviço */
+.servico-descricao {
+  color: #e5e7eb;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Overlay que aparece no hover */
+.card-overlay {
+  /* Posicionamento absoluto para cobrir todo o card */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  /* Estilização */
+  background: rgba(168, 85, 247, 0.9);
+  border-radius: 1rem;
+  backdrop-filter: blur(5px);
+
+  /* Layout centralizado */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Inicialmente invisível */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.servico-card:hover .card-overlay {
+  opacity: 1;
+}
+
+.card-overlay span {
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* Mensagem quando não há resultados na busca */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* ========================================
+   10. SEÇÃO DEPOIMENTOS
+   - Grid de depoimentos no desktop
+   - Carrossel no mobile
+   - Cards com avaliações
+======================================== */
+
+.depoimentos {
+  padding: 4rem 0;
+  background: rgba(17, 24, 39, 0.3);
+}
+
+/* Grid de depoimentos */
+.depoimentos-grid {
+  /* Grid responsivo */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+
+  /* Transição para animações do carrossel */
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Card individual de depoimento */
+.depoimento {
+  /* Layout */
+  padding: 2rem;
+  min-height: 180px;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+
+  /* Estilização */
+  background: linear-gradient(135deg, #1f2937, #111827);
+  border-radius: 1rem;
+  border-left: 4px solid #a855f7;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+  /* Transições */
+  transition: all 0.3s ease;
+}
+
+.depoimento:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.2);
+  border-left-color: #9333ea;
+}
+
+/* Imagem do cliente */
+.depoimento-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 3px solid rgba(168, 85, 247, 0.3);
+}
+
+/* Conteúdo do depoimento */
+.depoimento-content {
+  flex: 1;
+}
+
+/* Texto do depoimento */
+.depoimento-texto {
+  margin: 0 0 0.5rem;
+  color: #e5e7eb;
+  line-height: 1.6;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+/* Nome do cliente */
+.depoimento-nome {
+  color: #a855f7;
+  font-weight: 600;
+  margin: 0.5rem 0 0;
+}
+
+/* Avaliação com estrelas */
+.rating {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
+
+/* ========================================
+   11. SEÇÃO CONTATO
+   - Formulário de contato
+   - Validação visual
+   - Informações de contato
+======================================== */
+
+.contato {
+  padding: 4rem 0;
+}
+
+/* Formulário principal */
+.formulario {
+  /* Layout */
+  max-width: 600px;
+  margin: 0 auto 3rem;
+  padding: 2rem;
+
+  /* Estilização */
+  background: rgba(17, 24, 39, 0.6);
+  border-radius: 1rem;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+/* Grupo de campos do formulário */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+/* Labels dos campos */
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #e5e7eb;
+  font-size: 1rem;
+}
+
+/* Campos de input e textarea */
+.formulario input,
+.formulario textarea {
+  /* Dimensões */
+  width: 100%;
+  padding: 1rem;
+
+  /* Estilização */
+  background-color: rgba(17, 24, 39, 0.8);
+  border: 2px solid rgba(168, 85, 247, 0.2);
+  border-radius: 0.5rem;
+  color: white;
+  font-size: 1rem;
+  font-family: inherit;
+
+  /* Transições */
+  transition: all 0.3s ease;
+}
+
+/* Estado de foco dos campos */
+.formulario input:focus,
+.formulario textarea:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.1);
+  background-color: rgba(17, 24, 39, 0.9);
+}
+
+/* Placeholder dos campos */
+.formulario input::placeholder,
+.formulario textarea::placeholder {
+  color: #9ca3af;
+}
+
+/* Estado de erro dos campos */
+.formulario input.error,
+.formulario textarea.error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* Mensagens de erro */
+.error-message {
+  color: #ef4444;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: none;
+}
+
+.error-message.show {
+  display: block;
+}
+
+/* Contador de caracteres */
+.char-counter {
+  text-align: right;
+  font-size: 0.875rem;
+  color: #9ca3af;
+  margin-top: 0.25rem;
+}
+
+.char-counter.warning {
+  color: #f59e0b;
+  font-weight: 500;
+}
+
+/* Botão de envio */
+.submit-btn {
+  /* Layout */
+  width: 100%;
+  padding: 1rem 2rem;
+
+  /* Estilização */
+  background: linear-gradient(135deg, #9333ea, #6b21a8);
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  /* Posicionamento para elementos internos */
+  position: relative;
+  overflow: hidden;
+
+  /* Transições */
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.3);
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Spinner de loading */
+.loading-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: spin 1s ease-in-out infinite;
+  margin-right: 0.5rem;
+}
+
+/* Animação do spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Informações de contato */
+.contact-info {
+  /* Grid responsivo */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Item individual de contato */
+.contact-item {
+  /* Layout */
+  text-align: center;
+  padding: 1.5rem;
+
+  /* Estilização */
+  background: rgba(17, 24, 39, 0.4);
+  border-radius: 1rem;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+
+  /* Transições */
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.2);
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+/* Ícone do item de contato */
+.contact-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* Título do item de contato */
+.contact-item h4 {
+  color: #a855f7;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+/* Texto do item de contato */
+.contact-item p {
+  color: #e5e7eb;
+  margin: 0;
+}
+
+.contact-item a {
+  color: #e5e7eb;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+  color: #a855f7;
+}
+
+/* ========================================
+   12. MODAL
+   - Exibe detalhes dos serviços
+   - Overlay com fundo escuro
+   - Animações de entrada e saída
+======================================== */
+
+.modal {
+  /* Inicialmente oculto */
+  display: none;
+
+  /* Posicionamento fixo cobrindo toda a tela */
+  position: fixed;
+  z-index: 1002;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+
+  /* Fundo escuro semi-transparente */
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+
+  /* Animação de entrada */
+  animation: fadeIn 0.3s ease;
+}
+
+/* Conteúdo do modal */
+.modal-content {
+  /* Posicionamento centralizado */
+  margin: 5% auto;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+
+  /* Layout */
+  padding: 2rem;
+  position: relative;
+  overflow-y: auto;
+
+  /* Estilização */
+  background: linear-gradient(135deg, #1f2937, #111827);
+  border-radius: 1rem;
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  color: white;
+
+  /* Animação de entrada */
+  animation: slideIn 0.3s ease;
+}
+
+/* Títulos dentro do modal */
+.modal-content h3 {
+  color: #a855f7;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.modal-content h4 {
+  color: #e5e7eb;
+  margin: 1.5rem 0 0.5rem;
+}
+
+/* Listas dentro do modal */
+.modal-content ul {
+  color: #d1d5db;
+  padding-left: 1.5rem;
+}
+
+.modal-content li {
+  margin-bottom: 0.5rem;
+}
+
+/* Parágrafos dentro do modal */
+.modal-content p {
+  color: #d1d5db;
+  line-height: 1.6;
+}
+
+/* Botão de fechar */
+.close {
+  /* Posicionamento */
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+
+  /* Estilização */
+  color: #9ca3af;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+
+  /* Transições */
+  transition: color 0.3s ease;
+}
+
+.close:hover {
+  color: #a855f7;
+}
+
+/* ========================================
+   13. RODAPÉ
+   - Links de navegação
+   - Informações de copyright
+   - Créditos do desenvolvedor
+======================================== */
+
+.footer {
+  /* Layout */
+  padding: 3rem 1rem 2rem;
+  text-align: center;
+
+  /* Estilização */
+  background: linear-gradient(135deg, #000, #111827);
+  border-top: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+/* Título do footer */
+.footer-title {
+  margin-bottom: 1.5rem;
+  color: #a855f7;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* Navegação do footer */
+.footer-nav {
+  /* Flexbox responsivo */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* Links do footer */
+.footer-link {
+  /* Remove estilos padrão */
+  background: none;
+  border: none;
+
+  /* Estilização */
+  color: #d1d5db;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+
+  /* Posicionamento para pseudo-elemento */
+  position: relative;
+
+  /* Transições */
+  transition: all 0.3s ease;
+}
+
+.footer-link:hover {
+  color: #a855f7;
+}
+
+/* Linha animada sob os links do footer */
+.footer-link::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #a855f7;
+  transition: width 0.3s ease;
+}
+
+.footer-link:hover::after {
+  width: 100%;
+}
+
+/* Informações do footer */
+.footer-info p {
+  color: #9ca3af;
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+/* Link do desenvolvedor */
+.dev-link {
+  text-decoration: none;
+  color: #a855f7;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.dev-link:hover {
+  color: #9333ea;
+}
+
+/* ========================================
+   14. ELEMENTOS FLUTUANTES
+   - WhatsApp: Contato direto
+   - Back to Top: Volta ao topo
+======================================== */
+
+/* Botão WhatsApp flutuante */
+.whatsapp-float {
+  /* Posicionamento fixo */
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 9999;
+
+  /* Dimensões */
+  width: 60px;
+  height: 60px;
+
+  /* Estilização */
+  background-color: #25d366;
+  border-radius: 50%;
+  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+  text-decoration: none;
+
+  /* Layout centralizado */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Animações */
+  animation: pulse 2s infinite;
+  transition: transform 0.3s ease;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+}
+
+/* Botão voltar ao topo */
+.back-to-top {
+  /* Posicionamento fixo */
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  z-index: 998;
+
+  /* Dimensões */
+  width: 50px;
+  height: 50px;
+
+  /* Estilização */
+  background: linear-gradient(135deg, #a855f7, #9333ea);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+
+  /* Inicialmente oculto */
+  opacity: 0;
+  visibility: hidden;
+
+  /* Transições */
+  transition: all 0.3s ease;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  background: linear-gradient(135deg, #9333ea, #7c3aed);
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(168, 85, 247, 0.4);
+}
+
+/* ========================================
+   15. TOAST NOTIFICATIONS
+   - Feedback visual para ações
+   - Diferentes tipos (sucesso, erro, info, aviso)
+======================================== */
+
+/* Container das notificações */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1003;
+}
+
+/* Toast individual */
+.toast {
+  /* Layout */
+  padding: 1rem 1.5rem;
+  margin-bottom: 0.5rem;
+  max-width: 350px;
+
+  /* Estilização */
+  border-radius: 0.5rem;
+  color: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+
+  /* Animação de entrada */
+  animation: slideInRight 0.3s ease;
+}
+
+/* Tipos de toast */
+.toast.success {
+  background: linear-gradient(135deg, #10b981, #059669);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.toast.error {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.toast.info {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.toast.warning {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* ========================================
+   16. ANIMAÇÕES
+   - Definições de keyframes
+   - Animações de entrada e saída
+======================================== */
+
+/* Animação de slide para modal */
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Animação de fade para modal */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Animação de pulso para WhatsApp */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+/* Animação de entrada do toast */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Animação de saída do toast */
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Animações de revelação para elementos */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 1s ease-in-out;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 1s ease-in-out;
+}
+
+.reveal-left.revealed,
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ========================================
+   17. RESPONSIVIDADE
+   - Breakpoints para diferentes dispositivos
+   - Adaptações específicas para mobile e tablet
+======================================== */
+
+/* ========================================
+   MOBILE - até 768px
+======================================== */
+@media (max-width: 768px) {
+  /* Header mobile */
+  .nav-desktop {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  /* Hero mobile */
+  .hero {
+    padding: 4rem 1rem;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-flag {
+    width: 120px;
+    height: 120px;
+  }
+
+  /* Sobre mobile */
+  .sobre-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .sobre-titulo {
+    font-size: 2rem;
+  }
+
+  .sobre-paragrafo {
+    font-size: 1rem;
+  }
+
+  .sobre-img {
+    max-width: 250px;
+  }
+
+  /* Títulos mobile */
+  .titulo-section {
+    font-size: 2rem;
+  }
+
+  /* CARROSSEL MOBILE - NOVA IMPLEMENTAÇÃO */
+  .carousel-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 0 50px; /* Espaço para os botões */
+  }
+
+  /* SERVIÇOS - Carrossel Mobile */
+  .servicos-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 20px !important;
+    transition: transform 0.3s ease !important;
+    width: max-content !important;
+  }
+
+  .servico-card {
+    width: calc(100vw - 120px) !important; /* Largura da tela menos padding e botões */
+    max-width: 320px !important;
+    min-width: 280px !important;
+    flex-shrink: 0 !important;
+    text-align: center !important;
+    margin: 0 !important;
+    padding: 1.5rem !important;
+    min-height: 220px !important;
+  }
+
+  .servico-titulo {
+    font-size: 1.1rem !important;
+    margin-bottom: 0.8rem !important;
+  }
+
+  .servico-descricao {
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+  }
+
+  /* DEPOIMENTOS - Carrossel Mobile */
+  .depoimentos-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 20px !important;
+    transition: transform 0.3s ease !important;
+    width: max-content !important;
+  }
+
+  .depoimento {
+    width: calc(100vw - 120px) !important;
+    max-width: 320px !important;
+    min-width: 280px !important;
+    flex-shrink: 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    margin: 0 !important;
+    padding: 1.5rem !important;
+    min-height: 200px !important;
+  }
+
+  .depoimento-img {
+    width: 50px !important;
+    height: 50px !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .depoimento-texto {
+    font-size: 0.9rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .depoimento-nome {
+    font-size: 0.9rem !important;
+  }
+
+  .rating {
+    font-size: 0.9rem !important;
+    margin: 0.5rem 0 !important;
+  }
+
+  /* Mostrar controles em mobile */
+  .carousel-btn {
+    display: block !important;
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 10 !important;
+    background: rgba(168, 85, 247, 0.3) !important; /* Ainda mais transparente no mobile */
+    color: white !important;
+    border: none !important;
+    width: 35px !important;
+    height: 35px !important;
+    border-radius: 50% !important;
+    font-size: 1.2rem !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important; /* Sombra mais sutil */
+  }
+
+  .carousel-btn:hover {
+    background: rgba(168, 85, 247, 0.6) !important; /* Hover mais suave */
+  }
+
+  .carousel-btn-prev {
+    left: 10px !important;
+  }
+
+  .carousel-btn-next {
+    right: 10px !important;
+  }
+
+  .carousel-indicators {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 0.5rem !important;
+    margin-top: 1rem !important;
+  }
+
+  .carousel-indicator {
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    background: rgba(168, 85, 247, 0.3) !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+  }
+
+  .carousel-indicator.active {
+    background: #a855f7 !important;
+    transform: scale(1.2) !important;
+  }
+
+  /* Esconder busca em mobile */
+  .search-container {
+    display: none !important;
+  }
+
+  /* Formulário mobile */
+  .formulario {
+    margin: 0 1rem 3rem;
+    padding: 1.5rem;
+  }
+
+  .formulario input,
+  .formulario textarea {
+    font-size: 16px; /* Previne zoom no iOS */
+    padding: 0.875rem;
+  }
+
+  .submit-btn {
+    font-size: 1rem;
+    padding: 1rem;
+  }
+
+  /* Contact info mobile */
+  .contact-info {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* Footer mobile */
+  .footer-nav {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* Elementos flutuantes mobile */
+  .whatsapp-float {
+    width: 55px;
+    height: 55px;
+    bottom: 15px;
+    left: 15px;
+  }
+
+  .whatsapp-float img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .back-to-top {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    bottom: 85px;
+    right: 15px;
+  }
+
+  /* Toast mobile */
+  .toast {
+    right: 10px;
+    left: 10px;
+    max-width: none;
+  }
+
+  /* Modal mobile */
+  .modal-content {
+    margin: 10% auto;
+    width: 95%;
+    padding: 1.5rem;
+  }
+}
+
+/* ========================================
+   DESKTOP - a partir de 769px
+   - Força grid normal (não carrossel)
+======================================== */
+@media (min-width: 769px) {
+  .carousel-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .carousel-btn {
+    display: none !important;
+  }
+
+  .carousel-indicators {
+    display: none !important;
+  }
+
+  .servicos-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+    transform: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    width: auto !important;
+  }
+
+  .depoimentos-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)) !important;
+    transform: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    width: auto !important;
+  }
+
+  .servico-card,
+  .depoimento {
+    width: auto !important;
+    min-width: auto !important;
+    max-width: none !important;
+  }
+}
+
+/* ========================================
+   TABLETS - 769px a 1024px
+======================================== */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .servicos-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .depoimentos-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* ========================================
+   DESKTOP GRANDE - a partir de 1200px
+======================================== */
+@media (min-width: 1200px) {
+  .servicos-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+
+  .depoimentos-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+/* ========================================
+   FIM DO ARQUIVO CSS
+   
+   RESUMO DAS FUNCIONALIDADES:
+   - Design responsivo mobile-first
+   - Carrossel funcional apenas em mobile
+   - Animações suaves e transições
+   - Sistema de cores consistente
+   - Acessibilidade considerada
+   - Performance otimizada
+   
+   MANUTENÇÃO:
+   - Para alterar cores: busque pelas variáveis de cor no início
+   - Para ajustar breakpoints: modifique as media queries
+   - Para adicionar novos componentes: siga a estrutura de comentários
+   - Para otimizar: considere minificação em produção
+======================================== */

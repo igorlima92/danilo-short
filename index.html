@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- ========================================
+         META TAGS E CONFIGURAÇÕES BÁSICAS
+    ======================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO - Título e Descrição -->
+    <title>Dr. Danilo Short - Advogado Especialista em Direito Migratório Português</title>
+    <meta name="description" content="Especialista em legalização, visto de residência e nacionalidade portuguesa. Auxílio jurídico completo para brasileiros em Portugal.">
+    
+    <!-- SEO - Palavras-chave -->
+    <meta name="keywords" content="advogado portugal, nacionalidade portuguesa, visto residência, legalização portugal, direito migratório">
+    
+    <!-- SEO - Open Graph para redes sociais -->
+    <meta property="og:title" content="Dr. Danilo Short - Direito Migratório Português">
+    <meta property="og:description" content="Especialista em processos migratórios para Portugal">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="./assets/balance.png">
+    
+    <!-- Folhas de Estilo -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Google Fonts - Inter para melhor legibilidade -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- ========================================
+         BARRA DE PROGRESSO DE SCROLL
+         - Indica o progresso da rolagem da página
+         - Atualizada via JavaScript no evento scroll
+    ======================================== -->
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+    <!-- ========================================
+         CABEÇALHO / HEADER
+         - Navegação principal do site
+         - Sticky para permanecer visível durante scroll
+         - Menu responsivo para mobile
+    ======================================== -->
+    <header class="header" id="header" role="banner">
+        <div class="header-content">
+            <!-- Logo e Identidade Visual -->
+            <div class="logo">
+                <button 
+                    onclick="scrollToSection('hero')" 
+                    class="logo-btn"
+                    aria-label="Voltar ao início da página"
+                >
+                    Dr. Danilo Short
+                </button>
+                <!-- Bandeira de Portugal como elemento visual -->
+                <img 
+                    src="./assets/Danilo.png" 
+                    alt="Foto Danilo Short" 
+                    class="flag"
+                    width="32" 
+                    height="32"
+                >
+            </div>
+
+            <!-- Navegação Desktop - Visível apenas em telas maiores -->
+            <nav class="nav-desktop" role="navigation" aria-label="Navegação principal">
+                <button 
+                    onclick="scrollToSection('sobre')" 
+                    class="nav-link"
+                    aria-label="Ir para seção Sobre"
+                >
+                    Sobre
+                </button>
+                <button 
+                    onclick="scrollToSection('servicos')" 
+                    class="nav-link"
+                    aria-label="Ir para seção Serviços"
+                >
+                    Serviços
+                </button>
+                <button 
+                    onclick="scrollToSection('depoimentos')" 
+                    class="nav-link"
+                    aria-label="Ir para seção Depoimentos"
+                >
+                    Depoimentos
+                </button>
+                <button 
+                    onclick="scrollToSection('contato')" 
+                    class="nav-link"
+                    aria-label="Ir para seção Contato"
+                >
+                    Contato
+                </button>
+            </nav>
+
+            <!-- Botão do Menu Mobile - Visível apenas em telas pequenas -->
+            <button 
+                class="menu-toggle" 
+                id="menuToggle" 
+                onclick="toggleMobileMenu()"
+                aria-label="Abrir menu de navegação"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+        </div>
+
+        <!-- Menu Mobile - Expandido quando ativado -->
+        <nav 
+            class="nav-mobile" 
+            id="mobileMenu" 
+            role="navigation" 
+            aria-label="Menu de navegação mobile"
+            style="display: none;"
+        >
+            <button 
+                onclick="scrollToSection('sobre')" 
+                class="nav-mobile-link"
+                aria-label="Ir para seção Sobre"
+            >
+                Sobre
+            </button>
+            <button 
+                onclick="scrollToSection('servicos')" 
+                class="nav-mobile-link"
+                aria-label="Ir para seção Serviços"
+            >
+                Serviços
+            </button>
+            <button 
+                onclick="scrollToSection('depoimentos')" 
+                class="nav-mobile-link"
+                aria-label="Ir para seção Depoimentos"
+            >
+                Depoimentos
+            </button>
+            <button 
+                onclick="scrollToSection('contato')" 
+                class="nav-mobile-link"
+                aria-label="Ir para seção Contato"
+            >
+                Contato
+            </button>
+        </nav>
+    </header>
+
+    <!-- ========================================
+         SEÇÃO HERO / PRINCIPAL
+         - Primeira impressão do visitante
+         - Call-to-action principal
+         - Identidade visual forte
+    ======================================== -->
+    <section id="hero" class="hero" role="main">
+        <div class="hero-container">
+            <!-- Imagem Principal - Bandeira de Portugal -->
+            <div class="hero-image-container">
+                <img 
+                    src="./assets/portugal.png" 
+                    alt="Bandeira de Portugal representando os serviços jurídicos" 
+                    class="hero-flag"
+                    width="150" 
+                    height="150"
+                >
+            </div>
+            
+            <!-- Título Principal -->
+            <h1 class="hero-title">
+                Auxílio Jurídico para Brasileiros em Portugal
+            </h1>
+            
+            <!-- Subtítulo Explicativo -->
+            <p class="hero-subtitle">
+                Especializado em legalização, residência e nacionalidade portuguesa.
+            </p>
+            
+            <!-- Call-to-Action Principal -->
+            <button 
+                onclick="scrollToSection('contato')" 
+                class="cta-button"
+                aria-label="Entrar em contato com o advogado"
+            >
+                Fale com o Advogado
+            </button>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SEÇÃO SOBRE
+         - Apresentação do profissional
+         - Credibilidade e experiência
+         - Animações de entrada (reveal)
+    ======================================== -->
+    <section id="sobre" class="sobre" role="region" aria-labelledby="sobre-titulo">
+        <div class="container">
+            <div class="sobre-content">
+                <!-- Imagem do Profissional -->
+                <div class="sobre-image reveal-left">
+                    <img 
+                        src="./assets/Danilo.png" 
+                        alt="Dr. Danilo Short, advogado especialista em direito migratório" 
+                        class="sobre-img"
+                        width="300" 
+                        height="500"
+                    >
+                </div>
+                
+                <!-- Texto Sobre o Profissional -->
+                <div class="sobre-text reveal-right">
+                    <h2 id="sobre-titulo" class="sobre-titulo">Sobre Danilo Short</h2>
+                    <p class="sobre-paragrafo">
+                        Com mais de 10 anos de experiência em Direito Migratório, o Dr. Danilo Short é especialista em
+                        processos de imigração para Portugal, oferecendo assessoria jurídica completa e personalizada.
+                    </p>
+                    <p class="sobre-paragrafo">
+                        Formado em Direito pela Universidade de Lisboa, com especialização em Direito Internacional e
+                        Migratório, já auxiliou centenas de famílias brasileiras a realizarem o sonho de viver
+                        legalmente em Portugal.
+                    </p>
+                    <p class="sobre-paragrafo">
+                        Nosso compromisso é oferecer um atendimento humanizado, transparente e eficiente, garantindo que
+                        cada cliente tenha o suporte necessário durante todo o processo migratório.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SEÇÃO SERVIÇOS
+         - Lista todos os serviços oferecidos
+         - Sistema de busca (desktop)
+         - Carrossel responsivo (mobile)
+         - Modal com detalhes de cada serviço
+    ======================================== -->
+    <section id="servicos" class="servicos" role="region" aria-labelledby="servicos-titulo">
+        <div class="container">
+            <!-- Título da Seção -->
+            <h2 id="servicos-titulo" class="titulo-section">Serviços Prestados</h2>
+
+            <!-- Campo de Busca - Visível apenas no desktop -->
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="Buscar serviços..."
+                    onkeyup="filterServices()"
+                    aria-label="Buscar entre os serviços disponíveis"
+                >
+            </div>
+
+            <!-- Container do Carrossel -->
+            <div class="carousel-container">
+                <!-- Botões de Navegação do Carrossel - Visíveis apenas no mobile -->
+                <button 
+                    class="carousel-btn carousel-btn-prev" 
+                    id="servicesPrev" 
+                    onclick="moveServicesCarousel(-1)"
+                    aria-label="Serviço anterior"
+                >
+                    ‹
+                </button>
+                <button 
+                    class="carousel-btn carousel-btn-next" 
+                    id="servicesNext" 
+                    onclick="moveServicesCarousel(1)"
+                    aria-label="Próximo serviço"
+                >
+                    ›
+                </button>
+
+                <!-- Grid de Serviços -->
+                <div class="servicos-grid" id="servicesGrid" role="list">
+                    <!-- Serviço 1: Legalização -->
+                    <div 
+                        class="servico-card" 
+                        data-service="legalizacao" 
+                        onclick="openServiceModal('legalizacao')"
+                        role="listitem"
+                        tabindex="0"
+                        aria-label="Processo de Legalização - Clique para mais detalhes"
+                    >
+                        <h3 class="servico-titulo">📋 Legalização</h3>
+                        <p class="servico-descricao">
+                            Auxílio completo no processo de legalização junto ao SEF.
+                        </p>
+                        <div class="card-overlay" aria-hidden="true">
+                            <span>Clique para mais detalhes</span>
+                        </div>
+                    </div>
+
+                    <!-- Serviço 2: Visto de Residência -->
+                    <div 
+                        class="servico-card" 
+                        data-service="visto" 
+                        onclick="openServiceModal('visto')"
+                        role="listitem"
+                        tabindex="0"
+                        aria-label="Visto de Residência - Clique para mais detalhes"
+                    >
+                        <h3 class="servico-titulo">🛂 Visto de Residência</h3>
+                        <p class="servico-descricao">
+                            Orientação para solicitação e renovação de vistos.
+                        </p>
+                        <div class="card-overlay" aria-hidden="true">
+                            <span>Clique para mais detalhes</span>
+                        </div>
+                    </div>
+
+                    <!-- Serviço 3: Nacionalidade Portuguesa -->
+                    <div 
+                        class="servico-card" 
+                        data-service="nacionalidade" 
+                        onclick="openServiceModal('nacionalidade')"
+                        role="listitem"
+                        tabindex="0"
+                        aria-label="Nacionalidade Portuguesa - Clique para mais detalhes"
+                    >
+                        <h3 class="servico-titulo">🇵🇹 Nacionalidade Portuguesa</h3>
+                        <p class="servico-descricao">
+                            Acompanhamento completo para aquisição da nacionalidade.
+                        </p>
+                        <div class="card-overlay" aria-hidden="true">
+                            <span>Clique para mais detalhes</span>
+                        </div>
+                    </div>
+
+                    <!-- Serviço 4: Reagrupamento Familiar -->
+                    <div 
+                        class="servico-card" 
+                        data-service="reagrupamento" 
+                        onclick="openServiceModal('reagrupamento')"
+                        role="listitem"
+                        tabindex="0"
+                        aria-label="Reagrupamento Familiar - Clique para mais detalhes"
+                    >
+                        <h3 class="servico-titulo">👨‍👩‍👧‍👦 Reagrupamento Familiar</h3>
+                        <p class="servico-descricao">
+                            Processo para trazer familiares para Portugal.
+                        </p>
+                        <div class="card-overlay" aria-hidden="true">
+                            <span>Clique para mais detalhes</span>
+                        </div>
+                    </div>
+
+                    <!-- Serviço 5: Autorização de Trabalho -->
+                    <div 
+                        class="servico-card" 
+                        data-service="trabalho" 
+                        onclick="openServiceModal('trabalho')"
+                        role="listitem"
+                        tabindex="0"
+                        aria-label="Autorização de Trabalho - Clique para mais detalhes"
+                    >
+                        <h3 class="servico-titulo">💼 Autorização de Trabalho</h3>
+                        <p class="servico-descricao">
+                            Documentação necessária para trabalhar legalmente.
+                        </p>
+                        <div class="card-overlay" aria-hidden="true">
+                            <span>Clique para mais detalhes</span>
+                        </div>
+                    </div>
+
+                    <!-- Serviço 6: Recurso de Decisões -->
+                    <div 
+                        class="servico-card" 
+                        data-service="recurso" 
+                        onclick="openServiceModal('recurso')"
+                        role="listitem"
+                        tabindex="0"
+                        aria-label="Recurso de Decisões - Clique para mais detalhes"
+                    >
+                        <h3 class="servico-titulo">⚖️ Recurso de Decisões</h3>
+                        <p class="servico-descricao">
+                            Contestação de decisões desfavoráveis dos órgãos competentes.
+                        </p>
+                        <div class="card-overlay" aria-hidden="true">
+                            <span>Clique para mais detalhes</span>
+                        </div>
+                    </div>
+
+                    <!-- Serviço 7: Consultoria Jurídica -->
+                    <div 
+                        class="servico-card" 
+                        data-service="consultoria" 
+                        onclick="openServiceModal('consultoria')"
+                        role="listitem"
+                        tabindex="0"
+                        aria-label="Consultoria Jurídica - Clique para mais detalhes"
+                    >
+                        <h3 class="servico-titulo">🎯 Consultoria Jurídica</h3>
+                        <p class="servico-descricao">
+                            Orientação personalizada sobre direitos e deveres.
+                        </p>
+                        <div class="card-overlay" aria-hidden="true">
+                            <span>Clique para mais detalhes</span>
+                        </div>
+                    </div>
+
+                    <!-- Serviço 8: Documentação Consular -->
+                    <div 
+                        class="servico-card" 
+                        data-service="documentacao" 
+                        onclick="openServiceModal('documentacao')"
+                        role="listitem"
+                        tabindex="0"
+                        aria-label="Documentação Consular - Clique para mais detalhes"
+                    >
+                        <h3 class="servico-titulo">📄 Documentação Consular</h3>
+                        <p class="servico-descricao">
+                            Auxílio com documentos consulares e apostilamento.
+                        </p>
+                        <div class="card-overlay" aria-hidden="true">
+                            <span>Clique para mais detalhes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicadores do Carrossel - Visíveis apenas no mobile -->
+                <div class="carousel-indicators" id="servicesIndicators" role="tablist" aria-label="Indicadores de serviços"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SEÇÃO DEPOIMENTOS
+         - Prova social e credibilidade
+         - Carrossel responsivo (mobile)
+         - Avaliações com estrelas
+    ======================================== -->
+    <section id="depoimentos" class="depoimentos" role="region" aria-labelledby="depoimentos-titulo">
+        <div class="container">
+            <!-- Título da Seção -->
+            <h2 id="depoimentos-titulo" class="titulo-section">Depoimentos</h2>
+
+            <!-- Container do Carrossel -->
+            <div class="carousel-container">
+                <!-- Botões de Navegação do Carrossel - Visíveis apenas no mobile -->
+                <button 
+                    class="carousel-btn carousel-btn-prev" 
+                    id="testimonialsPrev" 
+                    onclick="moveTestimonialsCarousel(-1)"
+                    aria-label="Depoimento anterior"
+                >
+                    ‹
+                </button>
+                <button 
+                    class="carousel-btn carousel-btn-next" 
+                    id="testimonialsNext" 
+                    onclick="moveTestimonialsCarousel(1)"
+                    aria-label="Próximo depoimento"
+                >
+                    ›
+                </button>
+
+                <!-- Grid de Depoimentos -->
+                <div class="depoimentos-grid" id="testimonialsGrid" role="list">
+                    <!-- Depoimento 1 -->
+                    <div class="depoimento" role="listitem">
+                        <img 
+                            src="/placeholder.svg?height=64&width=64&text=👨" 
+                            alt="Foto de Fernando Cesar" 
+                            class="depoimento-img"
+                            width="64" 
+                            height="64"
+                        >
+                        <div class="depoimento-content">
+                            <p class="depoimento-texto">
+                                "O Danilo foi essencial no meu processo de nacionalidade. 
+                                Recomendo de olhos fechados!"
+                            </p>
+                            <div class="rating" aria-label="Avaliação: 5 de 5 estrelas">
+                                ⭐⭐⭐⭐⭐
+                            </div>
+                            <p class="depoimento-nome">
+                                <strong>Fernando Cesar</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Depoimento 2 -->
+                    <div class="depoimento" role="listitem">
+                        <img 
+                            src="/placeholder.svg?height=64&width=64&text=👨‍💼" 
+                            alt="Foto de Tiago Lopes" 
+                            class="depoimento-img"
+                            width="64" 
+                            height="64"
+                        >
+                        <div class="depoimento-content">
+                            <p class="depoimento-texto">
+                                "Atendimento humanizado e eficaz. Resolvi minha documentação 
+                                muito mais rápido com a ajuda dele."
+                            </p>
+                            <div class="rating" aria-label="Avaliação: 5 de 5 estrelas">
+                                ⭐⭐⭐⭐⭐
+                            </div>
+                            <p class="depoimento-nome">
+                                <strong>Tiago Lopes</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Depoimento 3 -->
+                    <div class="depoimento" role="listitem">
+                        <img 
+                            src="/placeholder.svg?height=64&width=64&text=👩" 
+                            alt="Foto de Maria Oliveira" 
+                            class="depoimento-img"
+                            width="64" 
+                            height="64"
+                        >
+                        <div class="depoimento-content">
+                            <p class="depoimento-texto">
+                                "Graças ao Danilo consegui minha residência em Portugal 
+                                com tranquilidade."
+                            </p>
+                            <div class="rating" aria-label="Avaliação: 5 de 5 estrelas">
+                                ⭐⭐⭐⭐⭐
+                            </div>
+                            <p class="depoimento-nome">
+                                <strong>Maria Oliveira</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Depoimento 4 -->
+                    <div class="depoimento" role="listitem">
+                        <img 
+                            src="/placeholder.svg?height=64&width=64&text=👨‍🎓" 
+                            alt="Foto de Pedro Santos" 
+                            class="depoimento-img"
+                            width="64" 
+                            height="64"
+                        >
+                        <div class="depoimento-content">
+                            <p class="depoimento-texto">
+                                "Profissional competente e dedicado. Conseguiu resolver 
+                                meu caso com sucesso."
+                            </p>
+                            <div class="rating" aria-label="Avaliação: 5 de 5 estrelas">
+                                ⭐⭐⭐⭐⭐
+                            </div>
+                            <p class="depoimento-nome">
+                                <strong>Pedro Santos</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Indicadores do Carrossel - Visíveis apenas no mobile -->
+                <div class="carousel-indicators" id="testimonialsIndicators" role="tablist" aria-label="Indicadores de depoimentos"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         SEÇÃO CONTATO
+         - Formulário de contato principal
+         - Validação em tempo real
+         - Informações de contato
+    ======================================== -->
+    <section id="contato" class="contato" role="region" aria-labelledby="contato-titulo">
+        <div class="container">
+            <!-- Título da Seção -->
+            <h2 id="contato-titulo" class="titulo-section">Entre em Contato</h2>
+
+            <!-- Formulário de Contato -->
+            <form 
+                class="formulario" 
+                id="contactForm" 
+                onsubmit="handleFormSubmit(event)"
+                novalidate
+            >
+                <!-- Campo Nome -->
+                <div class="form-group">
+                    <label for="name">Nome Completo *</label>
+                    <input 
+                        type="text" 
+                        id="name" 
+                        name="name" 
+                        required 
+                        placeholder="Digite seu nome completo"
+                        aria-describedby="nameError"
+                        autocomplete="name"
+                    >
+                    <div class="error-message" id="nameError" role="alert"></div>
+                </div>
+
+                <!-- Campo Contato/Telefone -->
+                <div class="form-group">
+                    <label for="contact">Contato *</label>
+                    <input 
+                        type="tel" 
+                        id="contact" 
+                        name="contact" 
+                        required 
+                        placeholder="(11) 91234-5678"
+                        aria-describedby="contactError"
+                        autocomplete="tel"
+                    >
+                    <div class="error-message" id="contactError" role="alert"></div>
+                </div>
+
+                <!-- Campo Email -->
+                <div class="form-group">
+                    <label for="email">E-mail *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required 
+                        placeholder="Digite seu melhor e-mail"
+                        aria-describedby="emailError"
+                        autocomplete="email"
+                    >
+                    <div class="error-message" id="emailError" role="alert"></div>
+                </div>
+
+                <!-- Campo Mensagem -->
+                <div class="form-group">
+                    <label for="message">Mensagem *</label>
+                    <textarea 
+                        id="message" 
+                        name="message" 
+                        required 
+                        rows="5" 
+                        placeholder="Digite sua mensagem"
+                        maxlength="500"
+                        aria-describedby="charCounter messageError"
+                    ></textarea>
+                    <!-- Contador de Caracteres -->
+                    <div class="char-counter" id="charCounter">500 caracteres restantes</div>
+                    <div class="error-message" id="messageError" role="alert"></div>
+                </div>
+
+                <!-- Botão de Envio -->
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-text">Enviar Mensagem</span>
+                    <span class="btn-loading" style="display: none;">
+                        <span class="loading-spinner" aria-hidden="true"></span>
+                        Enviando...
+                    </span>
+                </button>
+            </form>
+
+            <!-- Informações de Contato -->
+            <!-- <div class="contact-info"> -->
+                <!-- Telefone -->
+                <!-- <div class="contact-item">
+                    <div class="contact-icon" aria-hidden="true">📞</div>
+                    <h4>Telefone</h4>
+                    <p>
+                        <a href="tel:+351912345678" aria-label="Ligar para +351 912 345 678">
+                            +351 912 345 678
+                        </a>
+                    </p>
+                </div> -->
+                
+                <!-- Email -->
+                <!-- <div class="contact-item">
+                    <div class="contact-icon" aria-hidden="true">✉️</div>
+                    <h4>Email</h4>
+                    <p>
+                        <a href="mailto:contato@daniloshort.pt" aria-label="Enviar email para contato@daniloshort.pt">
+                            contato@daniloshort.pt
+                        </a>
+                    </p>
+                </div> -->
+                
+                <!-- Localização -->
+                <!-- <div class="contact-item">
+                    <div class="contact-icon" aria-hidden="true">📍</div>
+                    <h4>Localização</h4>
+                    <p>Lisboa, Portugal</p>
+                </div>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- ========================================
+         RODAPÉ / FOOTER
+         - Links de navegação
+         - Informações de copyright
+         - Créditos do desenvolvedor
+    ======================================== -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <!-- Título do Footer -->
+            <h3 class="footer-title">Navegação Rápida</h3>
+            
+            <!-- Links de Navegação -->
+            <nav class="footer-nav" role="navigation" aria-label="Navegação do rodapé">
+                <button 
+                    onclick="scrollToSection('sobre')" 
+                    class="footer-link"
+                    aria-label="Ir para seção Sobre"
+                >
+                    Sobre
+                </button>
+                <button 
+                    onclick="scrollToSection('servicos')" 
+                    class="footer-link"
+                    aria-label="Ir para seção Serviços"
+                >
+                    Serviços
+                </button>
+                <button 
+                    onclick="scrollToSection('depoimentos')" 
+                    class="footer-link"
+                    aria-label="Ir para seção Depoimentos"
+                >
+                    Depoimentos
+                </button>
+                <button 
+                    onclick="scrollToSection('contato')" 
+                    class="footer-link"
+                    aria-label="Ir para seção Contato"
+                >
+                    Contato
+                </button>
+            </nav>
+
+            <!-- Informações de Copyright e Créditos -->
+            <div class="footer-info">
+                <p>&copy; 2025 Danilo Short - Todos os direitos reservados</p>
+                <p>
+                    Desenvolvido por 
+                    <a 
+                        href="https://igorlima92.github.io/portfolio-principal/" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        class="dev-link"
+                        aria-label="Visitar portfólio do desenvolvedor Igor Lima"
+                    >
+                        Igor Lima
+                    </a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================
+         MODAL DE SERVIÇOS
+         - Exibe detalhes de cada serviço
+         - Fechado por padrão
+         - Controlado via JavaScript
+    ======================================== -->
+    <div 
+        id="serviceModal" 
+        class="modal" 
+        role="dialog" 
+        aria-modal="true" 
+        aria-labelledby="modalTitle"
+        style="display: none;"
+    >
+        <div class="modal-content">
+            <!-- Botão de Fechar -->
+            <span 
+                class="close" 
+                onclick="closeModal()"
+                aria-label="Fechar modal"
+                role="button"
+                tabindex="0"
+            >
+                &times;
+            </span>
+            <!-- Conteúdo do Modal (preenchido via JavaScript) -->
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ========================================
+         ELEMENTOS FLUTUANTES
+         - WhatsApp: Link direto para contato
+         - Back to Top: Volta ao topo da página
+    ======================================== -->
+    
+    <!-- Botão WhatsApp Flutuante -->
+    <a 
+        href="https://wa.me/351912345678?text=Olá%2C+gostaria+de+mais+informações+sobre+os+serviços+jurídicos." 
+        target="_blank" 
+        rel="noopener noreferrer" 
+        class="whatsapp-float"
+        aria-label="Fale conosco no WhatsApp"
+    >
+        <img 
+            src="https://img.icons8.com/color/48/whatsapp--v1.png" 
+            alt="WhatsApp" 
+            width="32" 
+            height="32"
+        >
+    </a>
+
+    <!-- Botão Voltar ao Topo -->
+    <button 
+        class="back-to-top" 
+        id="backToTop" 
+        onclick="scrollToTop()" 
+        style="display: none;"
+        aria-label="Voltar ao topo da página"
+    >
+        ↑
+    </button>
+
+    <!-- ========================================
+         CONTAINER DE NOTIFICAÇÕES TOAST
+         - Feedback visual para ações do usuário
+         - Preenchido dinamicamente via JavaScript
+    ======================================== -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+
+    
+    <script src="script.js"></script>
+</body>
+</html>
